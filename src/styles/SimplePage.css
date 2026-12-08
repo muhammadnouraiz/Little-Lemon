@@ -1,0 +1,42 @@
+main .simple-page { padding-top: var(--space-4); max-width: 760px; }
+.simple-page h1:focus { outline: none; }
+
+.panel {
+  padding: var(--space-4) var(--space-3);
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.panel + .panel { margin-top: var(--space-3); }
+.panel--center { text-align: center; }
+.panel--center p { margin-left: auto; margin-right: auto; max-width: 48ch; }
+.panel__emoji { display: block; font-size: 3.5rem; margin-bottom: var(--space-1); }
+.panel__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: var(--space-3); }
+
+
+/* Animated success tick (see ConfirmationPage). */
+.success-check { width: 84px; height: 84px; margin: 0 auto var(--space-2); display: block; }
+.success-check circle { fill: var(--color-success); }
+.success-check path { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+
+.booking-summary {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr;
+  margin: var(--space-3) 0 0;
+  text-align: left;
+}
+.booking-summary__row {
+  padding: var(--space-2);
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  border-left: 5px solid var(--color-accent);
+}
+.booking-summary dt { font-weight: 800; color: var(--color-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.booking-summary dd { margin: 0.2rem 0 0; font-size: 1.15rem; font-weight: 700; }
+
+@media (min-width: 640px) {
+  .panel { padding: var(--space-5) var(--space-4); }
+  .booking-summary { grid-template-columns: repeat(2, 1fr); }
+}

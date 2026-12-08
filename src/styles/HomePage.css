@@ -1,0 +1,109 @@
+/* ---------- Features strip (overlaps the hero) ---------- */
+main .features { margin-top: var(--space-4); }
+.features__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  list-style: none;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.feature { display: flex; gap: var(--space-2); align-items: flex-start; }
+.feature p { margin: 0; color: var(--color-muted); font-size: 0.98rem; }
+.feature__icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--color-primary-soft);
+  font-size: 1.5rem;
+}
+.feature__title { font-size: 1.5rem; margin-bottom: 0.15rem; }
+
+/* ---------- Generic section ---------- */
+main .section { padding-top: var(--space-5); }
+.section__header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+.section-heading h2 { margin: 0; }
+
+/* ---------- Specials ---------- */
+.specials__grid { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; grid-template-columns: 1fr; }
+.dish-card {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.25s ease;
+}
+.dish-card:hover { box-shadow: var(--shadow); }
+.dish-card__image { display: grid; place-items: center; height: 170px; font-size: 5rem; }
+.dish-card__image--green { background: linear-gradient(135deg, #dfeae5, #c4d8cf); }
+.dish-card__image--peach { background: linear-gradient(135deg, #fde8d4, var(--color-peach)); }
+.dish-card__image--yellow { background: linear-gradient(135deg, #fdf3c4, #f8e27a); }
+.dish-card__body { padding: var(--space-3); }
+.dish-card__body p { margin: 0; color: var(--color-muted); }
+.dish-card__top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-1); margin-bottom: 0.4rem; }
+.dish-card__title { margin: 0; }
+.dish-card__price {
+  flex-shrink: 0;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: #fff1e8;
+  color: #9a4318;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+/* ---------- Testimonials ---------- */
+.testimonials { margin-top: var(--space-5); padding: var(--space-5) 0; background: var(--color-surface); }
+.testimonials .section-heading { margin-bottom: var(--space-3); }
+.testimonials__grid { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; grid-template-columns: 1fr; }
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3);
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.testimonial__stars { margin: 0 0 0.5rem; color: #a66d00; letter-spacing: 0.15em; }
+.testimonial blockquote { flex: 1; margin: 0; font-size: 1.1rem; }
+.testimonial__name { margin: var(--space-2) 0 0; font-weight: 800; color: var(--color-primary); }
+
+/* ---------- Call-to-action band ---------- */
+.cta-band {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-3);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(120deg, var(--color-accent), #f9e07a);
+  color: var(--color-text);
+}
+.cta-band h2 { margin: 0; }
+.cta-band p { margin: 0; }
+.cta-band .button--primary { background: var(--color-primary-dark); color: #fff; box-shadow: var(--shadow); }
+.cta-band .button--primary:hover { background: #222d29; }
+
+@media (min-width: 640px) {
+  .specials__grid, .testimonials__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 960px) {
+  .features__grid { grid-template-columns: repeat(3, 1fr); padding: var(--space-4); gap: var(--space-3); }
+  .specials__grid, .testimonials__grid { grid-template-columns: repeat(3, 1fr); }
+  .cta-band { flex-direction: row; align-items: center; justify-content: space-between; padding: var(--space-4) var(--space-5); }
+}

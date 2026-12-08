@@ -1,0 +1,69 @@
+.form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-field__label { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 800; }
+.form-field__icon { font-size: 1.05rem; }
+.form-field__required { color: var(--color-error); }
+.form-field__hint { margin: 0; font-size: 0.875rem; color: var(--color-muted); }
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  min-height: 50px;
+  padding: 0.6rem 0.9rem;
+  font: inherit;
+  color: var(--color-text);
+  background: #fff;
+  border: 2px solid #8a8f8d; /* ≥ 3:1 against white for non-text contrast */
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-field select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23495e57' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  cursor: pointer;
+}
+.form-field input:hover:not(:disabled),
+.form-field select:hover:not(:disabled) { border-color: var(--color-primary); }
+.form-field input:focus-visible,
+.form-field select:focus-visible {
+  outline: none;
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 4px rgba(26, 95, 180, 0.2);
+}
+.form-field select:disabled { background-color: #eeede8; color: #555; cursor: not-allowed; }
+
+.form-field--invalid input,
+.form-field--invalid select { border-color: var(--color-error); background-color: var(--color-error-bg); }
+
+.form-field__error {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-error);
+}
+/* Icon so errors aren't conveyed by colour alone. */
+.form-field__error::before { content: '⚠ '; }
+
+/* −/+ guest stepper around the number input. */
+.stepper { display: flex; gap: 0.5rem; }
+.stepper input { text-align: center; font-weight: 700; -moz-appearance: textfield; }
+.stepper input::-webkit-outer-spin-button,
+.stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.stepper__button {
+  flex-shrink: 0;
+  width: 50px;
+  min-height: 50px;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.stepper__button:hover:not(:disabled) { background: var(--color-primary); color: #fff; }
+.stepper__button:disabled { border-color: #c5c5c0; color: #767676; cursor: not-allowed; }

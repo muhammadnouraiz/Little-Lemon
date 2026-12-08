@@ -1,0 +1,92 @@
+/* Mobile first: links hidden behind a toggle button. */
+.nav { position: relative; }
+
+.nav__toggle {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 46px;
+  height: 46px;
+  padding: 11px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+}
+.nav__toggle-bar {
+  display: block;
+  height: 2.5px;
+  background: var(--color-primary);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+/* Hamburger morphs into an X when open. */
+.nav__toggle--open .nav__toggle-bar:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.nav__toggle--open .nav__toggle-bar:nth-child(2) { opacity: 0; }
+.nav__toggle--open .nav__toggle-bar:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+.nav__list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 12px);
+  min-width: 240px;
+  margin: 0;
+  padding: 0.5rem;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  /* Hidden state: invisible and non-interactive, but animatable. */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px) scale(0.98);
+  transform-origin: top right;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+.nav__list--open { opacity: 1; visibility: visible; transform: none; }
+
+.nav__link {
+  position: relative;
+  display: block;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  color: var(--color-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.nav__link:hover { color: var(--color-primary); }
+.nav__label { position: relative; z-index: 1; }
+.nav__link.active { color: var(--color-primary); }
+.nav__pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+}
+
+.nav__cta-item { padding: 0.5rem 0.5rem 0.25rem; }
+.nav__cta { width: 100%; }
+
+/* Tablet & up: inline horizontal menu, no toggle. */
+@media (min-width: 768px) {
+  .nav__toggle { display: none; }
+  .nav__list {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    position: static;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .nav__link { padding: 0.5rem 1rem; }
+  .nav__cta-item { padding: 0 0 0 0.75rem; }
+  .nav__cta { width: auto; }
+}

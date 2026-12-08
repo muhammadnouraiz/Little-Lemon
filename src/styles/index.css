@@ -1,0 +1,192 @@
+/*
+ * Global styles & design tokens (Little Lemon brand palette).
+ * Contrast (WCAG AA): white on --color-primary ≈ 6.9:1, --color-text on
+ * --color-accent ≈ 10:1, --color-error on white ≈ 7.4:1.
+ */
+:root {
+  --color-primary: #495e57;
+  --color-primary-dark: #33433e;
+  --color-primary-soft: #e8efec;
+  --color-accent: #f4ce14;
+  --color-accent-dark: #e0bb06;
+  --color-salmon: #ee9972;
+  --color-peach: #fbdabb;
+  --color-bg: #ffffff;
+  --color-surface: #f7f6f2;
+  --color-border: #e4e2db;
+  --color-text: #2b2b2b;
+  --color-muted: #555f5c;
+  --color-error: #b00020;
+  --color-error-bg: #fdecee;
+  --color-success: #2e7d4f;
+  --color-focus: #1a5fb4;
+
+  --font-display: 'Markazi Text', Georgia, serif;
+  --font-body: 'Karla', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 1px 2px rgba(20, 30, 27, 0.06), 0 2px 8px rgba(20, 30, 27, 0.05);
+  --shadow: 0 10px 30px -12px rgba(20, 30, 27, 0.22);
+  --shadow-lg: 0 24px 60px -20px rgba(20, 30, 27, 0.35);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --max-width: 1140px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+#root { display: flex; flex-direction: column; flex: 1; }
+main { flex: 1; }
+main:focus { outline: none; }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.05; margin: 0 0 var(--space-1); }
+h1 { font-size: clamp(2.75rem, 7vw, 4.5rem); }
+h2 { font-size: clamp(2rem, 4.5vw, 2.75rem); }
+h3 { font-size: 1.6rem; }
+p { margin: 0 0 var(--space-2); }
+
+a { color: var(--color-primary); }
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a5a1f; /* warm brown, 5.9:1 on white */
+}
+.eyebrow--light { color: var(--color-accent); }
+
+/* Visible, consistent keyboard focus everywhere. */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: -100px;
+  z-index: 100;
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-accent);
+  color: var(--color-text);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+}
+.skip-link:focus { top: var(--space-1); }
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px; /* comfortable touch target */
+  padding: 0.65rem 1.4rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.button--small { min-height: 40px; padding: 0.45rem 1.1rem; font-size: 0.95rem; }
+.button--large { min-height: 54px; padding: 0.8rem 1.9rem; font-size: 1.05rem; }
+
+.button--primary { background: var(--color-accent); color: var(--color-text); box-shadow: 0 6px 18px -8px rgba(224, 187, 6, 0.9); }
+.button--primary:hover:not(:disabled) { background: var(--color-accent-dark); transform: translateY(-1px); }
+
+.button--secondary { background: var(--color-primary); color: #fff; }
+.button--secondary:hover { background: var(--color-primary-dark); }
+
+.button--ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.6); }
+.button--ghost:hover { background: rgba(255, 255, 255, 0.12); border-color: #fff; }
+
+.button--ghost-dark { background: transparent; color: var(--color-primary); border-color: var(--color-primary); }
+.button--ghost-dark:hover { background: var(--color-primary-soft); }
+
+.button:disabled {
+  background: #dedcd5;
+  color: #4d4d4d; /* still ≥ 4.5:1 so the label stays readable */
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ---------- Shared page banner (Booking, About) ---------- */
+.page-banner {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-4) 0;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: #fff;
+}
+.page-banner::after {
+  content: '';
+  position: absolute;
+  right: -80px;
+  top: -80px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 206, 20, 0.35), transparent 70%);
+}
+.page-banner h1 { color: #fff; margin-bottom: 0.25rem; }
+.page-banner p:last-child { margin: 0; opacity: 0.92; max-width: 46ch; }
+
+/* ---------- Loading spinner ---------- */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba(0, 0, 0, 0.2);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
